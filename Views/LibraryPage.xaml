@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:entities="clr-namespace:BookReaderApp.Classes;assembly=BookReaderApp"
+             x:Class="BookReaderApp.Views.LibraryPage"
+             Title="Библиотека">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Clicked="OnAddBookClicked" />
+        <ToolbarItem Text="Поиск" Clicked="OnToggleSearchClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10" RowSpacing="10">
+        
+        <!-- Поле поиска (скрыто по умолчанию) -->
+        <SearchBar x:Name="SearchBookBar"
+                   Grid.Row="0"
+                   IsVisible="False"
+                   Placeholder="Поиск книги..."
+                   TextChanged="OnSearchTextChanged" />
+
+        <!-- Кнопки сортировки -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="10">
+            <Button x:Name="SortNewButton" Text="Новые" Clicked="OnSortByNewClicked" />
+            <Button x:Name="SortAlphaButton" Text="А-Я" Clicked="OnSortByAlphabetClicked" />
+        </HorizontalStackLayout>
+
+        <!-- Список книг -->
+        <CollectionView x:Name="BooksCollectionView" Grid.Row="2">
+            <CollectionView.EmptyView>
+                <Label Text="Книг пока нет. Нажмите + чтобы добавить." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="entities:Book">
+                    <Grid Padding="10" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBookTapped" CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                        
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Author}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        
+                        <Button Grid.Column="1" Text="Удалить" BackgroundColor="Red" TextColor="White" 
+                                Clicked="OnDeleteBookClicked" CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

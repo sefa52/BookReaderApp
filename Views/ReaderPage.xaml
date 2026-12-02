@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookReaderApp.Views.ReaderPage"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="True">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Текст книги -->
+        <WebView x:Name="BookWebView" Grid.Row="0" />
+
+        <!-- Компактная кнопка заметки сверху справа -->
+        <Button x:Name="AddNoteFloatingButton"
+                Grid.Row="0"
+                Text="+ Заметка"
+                FontSize="13"
+                BackgroundColor="#111111"
+                TextColor="White"
+                CornerRadius="16"
+                Padding="12,6"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="0,12,12,0"
+                Clicked="OnAddNoteClicked" />
+
+        <!-- Нижняя панель с индикатором прогресса чтения (по ТЗ) -->
+        <Grid Grid.Row="1" 
+              ColumnDefinitions="*,Auto" 
+              Padding="15,8" 
+              BackgroundColor="#F5F5F5"
+              ColumnSpacing="10">
+            <ProgressBar x:Name="ReadProgressBar" 
+                         Grid.Column="0" 
+                         Progress="0" 
+                         ProgressColor="#111111" 
+                         VerticalOptions="Center" />
+            <Label x:Name="ReadProgressLabel" 
+                   Grid.Column="1" 
+                   Text="0%" 
+                   FontSize="12" 
+                   TextColor="#333333" 
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Окно создания заметки -->
+        <Border x:Name="NotePopupOverlay" 
+                Grid.RowSpan="2"
+                IsVisible="False"
+                BackgroundColor="#F5F5F5"
+                Stroke="#CCCCCC"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="20"
+                Margin="20"
+                VerticalOptions="Center">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Новая заметка" FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                
+                <Label x:Name="SelectedTextLabel" 
+                       Text="..." 
+                       FontAttributes="Italic" 
+                       TextColor="#555555" 
+                       MaxLines="4" 
+                       LineBreakMode="TailTruncation"/>
+                
+                <Editor x:Name="NoteCommentEntry" 
+                        Placeholder="Ваш комментарий..." 
+                        PlaceholderColor="Gray"
+                        TextColor="Black" 
+                        BackgroundColor="White" 
+                        HeightRequest="100" />
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+                    <Button Text="Отмена" BackgroundColor="Gray" TextColor="White" Clicked="OnCloseNotePopupClicked" />
+                    <Button Text="Сохранить" BackgroundColor="#111111" TextColor="White" Clicked="OnSaveNoteClicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

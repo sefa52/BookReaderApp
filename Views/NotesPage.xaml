@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:entities="clr-namespace:BookReaderApp.Classes;assembly=BookReaderApp"
+             x:Class="BookReaderApp.Views.NotesPage"
+             Title="Библиотека заметок"
+             BackgroundColor="White">
+
+    <Grid Padding="12">
+        <CollectionView x:Name="NotesCollectionView">
+            <CollectionView.EmptyView>
+                <Label Text="У вас пока нет сохранённых заметок." TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="entities:Note">
+                    <Border Margin="0,5" Padding="12"
+                            BackgroundColor="#F5F5F5"
+                            Stroke="#CCCCCC"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnNoteTapped" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Comment}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="Black" />
+
+                            <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                                    Text="Удалить"
+                                    BackgroundColor="Red"
+                                    TextColor="White"
+                                    FontSize="12"
+                                    Padding="8,4"
+                                    Clicked="OnDeleteNoteClicked"
+                                    CommandParameter="{Binding .}" />
+
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding SelectedText, StringFormat='«{0}»'}"
+                                   FontSize="13"
+                                   FontAttributes="Italic"
+                                   TextColor="Gray"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
